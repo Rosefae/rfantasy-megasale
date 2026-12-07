@@ -10,6 +10,7 @@ Page listing all the books for the r/fantasy MegaSale because Reddit posts have 
 
 - [ ] Move logic from template to data JS
 - [ ] Fix lazy-load to actually be lazy (be sure to test on iOS!)
+- [ ] Download + optimize cover images during build
 
 ### UI Changes
 
@@ -18,6 +19,7 @@ Page listing all the books for the r/fantasy MegaSale because Reddit posts have 
 - [ ] Update footer to say "Listing page coded by 🖐️" or similar
 - [ ] Move Amazon links to below wide (both book card and filter)
 - [ ] Make the search more forgiving of spaces / punctuation (nice to have) (look for fuzzy search libraries/packages?) -- Stretch goal / nice to have
+- [ ] Check if the ugly white square can be removed / reduced now that we're no longer pulling images from Amazon
 
 ## Scripts
 
