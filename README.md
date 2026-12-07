@@ -4,21 +4,20 @@ Page listing all the books for the r/fantasy MegaSale because Reddit posts have 
 
 `npm start` and `localhost:8080`.
 
-## To-dos (2025):
-- [x] Add a basic search
-- [x] Separate out wide storefronts in the filter, and generally improve the filtering
-- [x] Update styles
-- [x] Bring in new data and iron out the seams
-- [x] Add icons/logos for wide stores
-- [x] Store user filter prefs in localstorage
-- [x] Randomize the order books display in (client-side)
-- [x] Add a small on-load transition to hide initial jitter
-- [ ] Move Amazon links to below wide (both book card and filter)?
-- [x] A "nothing found" message if there's nothing found
+## To-dos for 2026
 
-## To-dos for 2026:
-- [ ] Make the search more forgiving of spaces / punctuation (nice to have) (look for fuzzy search libraries/packages?)
+### Architecture / Optimization
+
 - [ ] Move logic from template to data JS
+- [ ] Fix lazy-load to actually be lazy (be sure to test on iOS!)
+
+### UI Changes
+
+- [ ] Tags for awards, r/fantasy bingo
+- [ ] itch.io as its own storefront instead of direct sale link
+- [ ] Update footer to say "Listing page coded by 🖐️" or similar
+- [ ] Move Amazon links to below wide (both book card and filter)
+- [ ] Make the search more forgiving of spaces / punctuation (nice to have) (look for fuzzy search libraries/packages?) -- Stretch goal / nice to have
 
 ## Scripts
 
