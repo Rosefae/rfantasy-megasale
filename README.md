@@ -21,19 +21,19 @@ Page listing all the books for the r/fantasy MegaSale because Reddit posts have 
 - [ ] Make the search more forgiving of spaces / punctuation (nice to have) (look for fuzzy search libraries/packages?) -- Stretch goal / nice to have
 - [ ] Check if the ugly white square can be removed / reduced now that we're no longer pulling images from Amazon
 
+### Nice to do
+
+- [ ] Fresh update/install of 11ty and other node packages
+- [ ] Abandoning SCSS/gulp in favor of modern nested CSS
+
 ## Scripts
 
-`npm run serve`: Runs `eleventy --serve`. Compiles templates in `src` into `dist`, as well as copying over `_assets` and `_scripts` as-is. Also watches and serves the site to `localhost:8080`.
-
-`npm run once`: Compiles templates and copies over `_assets` and `_scripts` once.
-
-`npm run scss`: Runs `gulp`. Watches `src/_styles` and compiles `styles.scss` into `dist/_styles`.
-
-`npm run oncescss`: Compiles SCSS files once.
-
-`npm run prodscss`: Compiles SCSS files once without sourcemap.
-
-`npm start`: Runs `serve` and `scss` concurrently.
+- `npm run serve`: Runs `eleventy --serve`. Compiles templates in `src` into `dist`, as well as copying over `_assets` and `_scripts` as-is. Also watches and serves the site to `localhost:8080`.
+- `npm run once`: Compiles templates and copies over `_assets` and `_scripts` once.
+- `npm run scss`: Runs `gulp`. Watches `src/_styles` and compiles `styles.scss` into `dist/_styles`.
+- `npm run oncescss`: Compiles SCSS files once.
+- `npm run prodscss`: Compiles SCSS files once without sourcemap.
+- `npm start`: Runs `serve` and `scss` concurrently.
 
 ## File structure
 
