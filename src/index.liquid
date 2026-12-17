@@ -26,49 +26,12 @@ tags: index
                 <h1>{{meta.title}}</h1>
                 <div class="subheading">
                     <p class="subheading__date">Dec 26-27</p>
-                    <p>Over 650 books from over 270 indie and small press authors. Each sale or download benefits the Mary Cariola Center.</p>
+                    <p>Over 650 books from over 270 indie and small press authors. Each sale or download benefits the <a href="https://marycariolacenter.salsalabs.org/megasale2026/index.html">Mary Cariola Center</a>.</p>
                 </div>
             </header>
 
             {% unless meta.status=="PRESALE" %}
-            <aside class="filter-container">
-                <h2 class="sr-only">Filters</h2>
-                <form class="filters">
-                    <label class="filters__search search">
-                        <span class="search__label">Filter by Title or Author</span>
-                        <input class="search__input" type="text" name="filter-search" placeholder="Start typing...">
-                    </label>
-
-                    <fieldset class="filters__availability availability">
-                        <legend class="availability__label">
-                            Filter by Availability
-                        </legend>
-                        
-                        <label class="availability__amazon amazon-select">
-                            <span class="amazon-select__label">Amazon Marketplace:</span>
-                            <select class="amazon-select__select" name="filter-amazon">
-                                <option value="default" selected hidden disabled>Show All</option>
-                                <option value="all">Show All</option>
-                                <option value="none">Show None</option>
-                                {%- for market in amazon_marketplaces -%}
-                                <option value="{{market.countryCode}}">Amazon{{market.urlSuffix}}</option>
-                                {%- endfor -%}
-                            </select>
-                        </label>
-
-                        <fieldset class="availability__wide">
-                            <legend class="sr-only">Wide Marketplaces</legend>
-
-                            {%- for market in wide_marketplaces -%}
-                                <label class="checkbox wide-checkbox">
-                                    <input type="checkbox" name="filter-{{market.uglyName}}" value="{{market.uglyName}}">
-                                    <span>{{market.niceName}}</span>
-                                </label>
-                            {%- endfor -%}
-                        </fieldset>
-                    </fieldset>
-                </form>
-            </aside>
+            {% include 'filters' %}
             {% endunless %}
         </div>
         <main class="container loading">
