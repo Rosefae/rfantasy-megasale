@@ -41,6 +41,13 @@ function csvSlugToPath(slug) {
     return `src/_data/raw/${slug}.csv`
 }
 
+function trimIfExists(s) {
+    if (s) {
+        return s.trim();
+    }
+    return "";
+}
+
 class Book {
     constructor({
         sourceCsvSlug = "",
@@ -154,20 +161,26 @@ async function processCsv(csvSlug) {
     let books = [];
 
     processed.forEach((row, i) => {
+        let bookTitle = trimIfExists(row["Book Title"]);
+        if (bookTitle === "") {
+            console.log(`Blank entry (no title) in ${csvSlug} index ${i}.`);
+            return;
+        }
+
         let salesLinks;
         try {
             salesLinks = new SalesLinks({
-                ubl: row["Universal Book Link (UBL) or Landing Page"],
-                directLink: row["Direct"],
-                itchioLink: row["Itch.io"],
-                koboLink: row["Kobo"],
-                smashwordsLink: row["Smashwords"],
-                googlePlayLink: row["Google Play"],
-                appleLink: row["Apple"],
-                bnLink: row["Barnes & Noble"],
-                campfireLink: row["Campfire"],
-                bookshoporgLink: row["Bookshop.org"],
-                asin: row["ASIN"]
+                ubl: trimIfExists(row["Universal Book Link (UBL) or Landing Page"]),
+                directLink: trimIfExists(row["Direct"]),
+                itchioLink: trimIfExists(row["Itch.io"]),
+                koboLink: trimIfExists(row["Kobo"]),
+                smashwordsLink: trimIfExists(row["Smashwords"]),
+                googlePlayLink: trimIfExists(row["Google Play"]),
+                appleLink: trimIfExists(row["Apple"]),
+                bnLink: trimIfExists(row["Barnes & Noble"]),
+                campfireLink: trimIfExists(row["Campfire"]),
+                bookshoporgLink: trimIfExists(row["Bookshop.org"]),
+                asin: trimIfExists(row["ASIN"]),
             });
         } catch (err) {
             console.log(`Bad sales links in ${csvSlug} index ${i}:`, err.message);
@@ -180,15 +193,15 @@ async function processCsv(csvSlug) {
         if (seriesCount > 1) {
             try {
                 seriesLinks = new SalesLinks({
-                    directLink: row["Direct Series URL"],
-                    itchioLink: row["Itch.io Series URL"],
-                    koboLink: row["Kobo Series URL"],
-                    smashwordsLink: row["Smashwords Series URL"],
-                    googlePlayLink: row["Google Play Series URL"],
-                    appleLink: row["Apple Series URL"],
-                    bnLink: row["Barnes & Noble Series URL"],
-                    campfireLink: row["Campfire Series URL"],
-                    asin: row["Amazon Series ASIN"]
+                    directLink: trimIfExists(row["Direct Series URL"]),
+                    itchioLink: trimIfExists(row["Itch.io Series URL"]),
+                    koboLink: trimIfExists(row["Kobo Series URL"]),
+                    smashwordsLink: trimIfExists(row["Smashwords Series URL"]),
+                    googlePlayLink: trimIfExists(row["Google Play Series URL"]),
+                    appleLink: trimIfExists(row["Apple Series URL"]),
+                    bnLink: trimIfExists(row["Barnes & Noble Series URL"]),
+                    campfireLink: trimIfExists(row["Campfire Series URL"]),
+                    asin: trimIfExists(row["Amazon Series ASIN"])
                 });
             } catch (err) {
                 console.log(`Bad series info in ${csvSlug} index ${i}:`, err.message);;
@@ -201,7 +214,7 @@ async function processCsv(csvSlug) {
 
         for (const bingoName of bingoSquares) {
             let rowHeading = `r/Fantasy 2026 Bingo squares for your book [${bingoName}]`,
-                rowValue = row[rowHeading];
+                rowValue = row[rowHeading].trim();
 
             if (rowValue == "Normal") {
                 bingoTags.push({
@@ -221,6 +234,9 @@ async function processCsv(csvSlug) {
 
         if (row["Contests and Awards"] !== "") {
             awardsTags = row["Contests and Awards"].split(",");
+            for (let i = 0; i < awardsTags.length; i++) {
+                awardsTags[i] = awardsTags[i].trim();
+            }
 
             let otherIndex = awardsTags.indexOf("Other");
             if (otherIndex !== -1 && Object.hasOwn(row, "Other")) {
@@ -241,7 +257,7 @@ async function processCsv(csvSlug) {
                 sourceCsvSlug: csvSlug,
                 sourceCsvRowNum: i,
                 author: row["Author name"],
-                title: row["Book Title"],
+                title: bookTitle,
                 bookType: row["I am submitting a..."],
                 coverSourceUrl: row["Cover image URL"],
                 salePrice: row["Sale price for the Megasale (in USD)"],
@@ -253,7 +269,7 @@ async function processCsv(csvSlug) {
                 awardTags: awardsTags || []
             });
         } catch (err) {
-            console.log(`Bad book in ${csvSlug} index ${i} (${row["Book Title"] || "No Title"}):`, err.message);
+            console.log(`Bad book in ${csvSlug} index ${i} (${bookTitle}):`, err.message);
             return;
         }
 
