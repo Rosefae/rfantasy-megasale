@@ -4,6 +4,11 @@ import { readFile } from 'fs';
 const csvSlugs = [
     "form-responses",
     "spacewizard",
+    "belladunn",
+    "davidestes",
+    "imaginaryadventures",
+    "nickfelker",
+    "shadowalley"
 ];
 
 // TODO: fetch bingo squares from the file dynamically
