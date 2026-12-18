@@ -17,6 +17,7 @@ body {
 
 .container {
     max-width: 1400px;
+    width: calc(100% - 1rem);
     padding: 0.5rem;
     margin: 0 auto;
     display: flex;
@@ -25,14 +26,13 @@ body {
     text-align: center;
     flex-grow: 2;
 
-    &:has(> .presale-message) {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 4rem;
-        font-weight: bold;
-        text-shadow: utils.$card-text-inset;;
-    }
+}
+
+.presale-message {
+    font-size: 4rem;
+    font-weight: bold;
+    text-shadow: utils.$card-text-inset;
+    ;
 }
 
 .empty-message {
@@ -54,6 +54,12 @@ footer {
         padding-left: 0.5rem;
         padding-right: 0.5rem;
     }
+
+    a,
+    a:visited {
+        color: inherit;
+        text-decoration: underline;
+    }
 }
 
 .header-container {
@@ -66,12 +72,6 @@ footer {
     padding-top: 0.3rem;
     padding-bottom: 0.3rem;
     font-size: 0.7rem;
-
-    a,
-    a:visited {
-        color: inherit;
-        text-decoration: underline;
-    }
 }
 
 header {

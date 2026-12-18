@@ -1,9 +1,5 @@
 [
     {
-        "niceName": "Direct Store",
-        "uglyName": "direct"
-    },
-    {
         "niceName": "Kobo",
         "uglyName": "kobo"
     },
@@ -20,7 +16,19 @@
         "uglyName": "bn"
     },
     {
+        "niceName": "Itch.io",
+        "uglyName": "itchio"
+    },
+    {
+        "niceName": "Bookshop.org",
+        "uglyName": "bookshoporg"
+    },
+    {
         "niceName": "Smashwords",
         "uglyName": "smashwords"
+    },
+    {
+        "niceName": "Campfire",
+        "uglyName": "campfire"
     }
 ]
