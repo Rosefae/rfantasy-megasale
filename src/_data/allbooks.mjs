@@ -1,4 +1,6 @@
 import csv from 'csvtojson';
+import axios from 'axios';
+import sharp from 'sharp';
 import { readFile } from 'fs'; 
 
 const csvSlugs = [
@@ -43,7 +45,11 @@ const bingoSquares = [
 ];
 
 function csvSlugToPath(slug) {
-    return `src/_data/raw/${slug}.csv`
+    return `src/_data/raw/${slug}.csv`;
+}
+
+function getCoverDestPath(id) {
+    return `dist/_assets/covers/${id}.png`;
 }
 
 function trimIfExists(s) {
@@ -75,7 +81,7 @@ class Book {
         if (title === "") throw new Error("Missing book title");
         if (author === "") throw new Error("Missing book author");
         if (salePrice === "") throw new Error("Missing book sale price");
-        // if (coverSourceUrl === "") throw new Error("Missing cover URL");
+        if (coverSourceUrl === "") throw new Error("Missing cover URL");
 
         if (salesLinks === null && (seriesCount === 0 || seriesSalesLinks === null))
             throw new Error("Missing sales links");
@@ -92,22 +98,27 @@ class Book {
         this.awardTags = awardTags;
 
         let id = this.constructor.generateID(sourceCsvSlug, sourceCsvRowNum);
-        // this.constructor.fetchCover(coverSourceUrl, id);
         this.id = id;
+        this.coverSourceUrl = coverSourceUrl;
     }
 
     static generateID(sourceCsvSlug, sourceCsvRowNum) {
         return `${sourceCsvSlug}-${sourceCsvRowNum}`;
     }
 
-    static fetchCover(coverSourceUrl, id) {
-        console.log("Fetch cover: todo");
-        // [TODO]
-        // probably best to make this stay synchronous
+    async fetchCover() {
+        // [CURRENTLY WORKING ON THIS]
+        try {
+            const imgResponse = await axios({ url: this.coverSourceUrl, responseType: "arraybuffer" });
 
-        // load image from source url
-        // use sharp to compress/resize/convert
-        // save to _assets/covers/id.png
+            await sharp(Buffer.from(imgResponse.data, "binary"))
+                .resize({ width: 240, height: 240, fit: "inside", withoutEnlargement: true })
+                .png()
+                .toFile(getCoverDestPath(this.id));
+
+        } catch (err) {
+            throw new Error(`Error getting cover image (${this.coverSourceUrl}): ${err.message}`);
+        }
     }
 }
 
@@ -165,7 +176,7 @@ async function processCsv(csvSlug) {
 
     let books = [];
 
-    processed.forEach((row, i) => {
+    let rowPromises = processed.map(async (row, i) => {
         let bookTitle = trimIfExists(row["Book Title"]);
         if (bookTitle === "") {
             console.log(`Blank entry (no title) in ${csvSlug} index ${i}.`);
@@ -273,13 +284,15 @@ async function processCsv(csvSlug) {
                 bingoTags: bingoTags,
                 awardTags: awardsTags || []
             });
+            await book.fetchCover();
         } catch (err) {
             console.log(`Bad book in ${csvSlug} index ${i} (${bookTitle}):`, err.message);
             return;
         }
-
         books.push(book);
     });
+
+    await Promise.all(rowPromises);
 
     console.log(`From ${csvSlug}: ${books.length} books`);
     return books;
