@@ -49,7 +49,7 @@ function csvSlugToPath(slug) {
 }
 
 function getCoverDestPath(id) {
-    return `dist/_assets/covers/${id}.png`;
+    return `dist/_assets/covers/${id}.jpg`;
 }
 
 function trimIfExists(s) {
@@ -107,13 +107,18 @@ class Book {
     }
 
     async fetchCover() {
-        // [CURRENTLY WORKING ON THIS]
+        // [TODO: this probably needs to happen in a separate script pre-build instead of at build time]
         try {
-            const imgResponse = await axios({ url: this.coverSourceUrl, responseType: "arraybuffer" });
+            const imgResponse = await axios({
+                method: "get",
+                url: this.coverSourceUrl,
+                responseType: "arraybuffer",
+                timeout: 5000
+            });
 
             await sharp(Buffer.from(imgResponse.data, "binary"))
                 .resize({ width: 240, height: 240, fit: "inside", withoutEnlargement: true })
-                .png()
+                .jpeg({quality: 50})
                 .toFile(getCoverDestPath(this.id));
 
         } catch (err) {
@@ -275,7 +280,7 @@ async function processCsv(csvSlug) {
                 author: row["Author name"],
                 title: bookTitle,
                 bookType: row["I am submitting a..."],
-                coverSourceUrl: row["Cover image URL"],
+                coverSourceUrl: row["Cover image URL"] || row["Cover image"],
                 salePrice: row["Sale price for the Megasale (in USD)"],
                 salesLinks: salesLinks,
                 originalPrice: row["Original price of the book (in USD)"],
