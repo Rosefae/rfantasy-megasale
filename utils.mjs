@@ -1,7 +1,7 @@
 import csv from 'csvtojson';
 import { glob } from 'glob';
 
-export const csvDirPath = "src/_data/raw/";
+const csvDirPath = "src/_data/raw/";
 export const coversDirPath = "src/_assets/covers/";
 
 const csvPaths = await glob(csvDirPath + "*.csv");
@@ -33,11 +33,13 @@ export async function readCsv(csvPath, doForEachRow) {
         noheader: false,
     }).fromFile(csvPath);
 
+    console.log("Processing " + csvPath);
+
     return await Promise.all(processed.map(doForEachRow));
 }
 
 export async function readAllCsvs(doForEachRow) {
-    for (const csvPath of csvPaths) {
-        readCsv(csvPath, doForEachRow);
-    }
+    await Promise.all(csvPaths.map(async (csvPath) => {
+        await readCsv(csvPath, doForEachRow);
+    }));
 }

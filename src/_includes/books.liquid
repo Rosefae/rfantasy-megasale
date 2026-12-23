@@ -5,7 +5,7 @@
                 data-title="{{book.title | downcase}}" data-author="{{book.author | downcase}}"
             >
                 <div class="book__image">
-                    {% comment %} <img loading="lazy" src="/_assets/covers/{{book.id}}.jpg" alt=" " aria-hidden="true" /> {% endcomment %}
+                    <img loading="lazy" src="/_assets/covers/processed/{{book.coverFilename}}" alt=" " aria-hidden="true" />
                 </div>
                 <div class="book__title">
                     {{book.title}}

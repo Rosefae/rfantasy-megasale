@@ -4,22 +4,10 @@ import sharp from 'sharp';
 import { readFile } from 'fs'; 
 
 import {
-    csvDirPath,
-    coversDirPath,
     getCoverSlug,
-    trimIfExists,
-    readCsv
+    readAllCsvs,
+    trimIfExists
 } from '../../utils.mjs';
-
-const csvSlugs = [
-    "form-responses",
-    "spacewizard",
-    "belladunn",
-    "davidestes",
-    "imaginaryadventures",
-    "nickfelker",
-    "shadowalley"
-];
 
 // TODO: fetch bingo squares from the file dynamically
 // const bingoSquares = JSON.parse(await readFile("./bingo_squares.json", "utf-8", (err) => {
@@ -54,8 +42,6 @@ const bingoSquares = [
 
 class Book {
     constructor({
-        sourceCsvSlug = "",
-        sourceCsvRowNum = -1,
         author = "",
         title = "",
         bookType = "",
@@ -69,8 +55,6 @@ class Book {
         awardTags = []
     } = {}) {
 
-        if (sourceCsvSlug === "") throw new Error("Missing source CSV name")
-        if (sourceCsvRowNum === -1) throw new Error("Missing source CSV row index")
         if (title === "") throw new Error("Missing book title");
         if (author === "") throw new Error("Missing book author");
         if (salePrice === "") throw new Error("Missing book sale price");
@@ -90,34 +74,7 @@ class Book {
         this.bingoTags = bingoTags;
         this.awardTags = awardTags;
 
-        let id = this.constructor.generateID(sourceCsvSlug, sourceCsvRowNum);
-        this.id = id;
-
         this.coverFilename = getCoverSlug(author, title) + ".jpg";
-    }
-
-    static generateID(sourceCsvSlug, sourceCsvRowNum) {
-        return `${sourceCsvSlug}-${sourceCsvRowNum}`;
-    }
-
-    async fetchCover() {
-        // [TODO: this probably needs to happen in a separate script pre-build instead of at build time]
-        try {
-            const imgResponse = await axios({
-                method: "get",
-                url: this.coverSourceUrl,
-                responseType: "arraybuffer",
-                timeout: 5000
-            });
-
-            await sharp(Buffer.from(imgResponse.data, "binary"))
-                .resize({ width: 240, height: 240, fit: "inside", withoutEnlargement: true })
-                .jpeg({quality: 50})
-                .toFile(getCoverDestPath(this.id));
-
-        } catch (err) {
-            throw new Error(`Error getting cover image (${this.coverSourceUrl}): ${err.message}`);
-        }
     }
 }
 
@@ -166,20 +123,13 @@ class SalesLinks {
     }
 }
 
-async function processCsv(csvSlug) {
-    let csvPath = csvDirPath + csvSlug + ".csv";
-
-    let processed = await csv({
-        noheader: false,
-    }).fromFile(csvPath);
-
+async function processData() {
     let books = [];
 
-    let rowPromises = processed.map(async (row, i) => {
+    await readAllCsvs(async (row) => {
         let bookTitle = trimIfExists(row["Book Title"]);
         if (bookTitle === "") {
-            console.log(`Blank entry (no title) in ${csvSlug} index ${i}.`);
-            return;
+           return;
         }
 
         let salesLinks;
@@ -198,7 +148,7 @@ async function processCsv(csvSlug) {
                 asin: trimIfExists(row["ASIN"]),
             });
         } catch (err) {
-            console.log(`Bad sales links in ${csvSlug} index ${i}:`, err.message);
+            console.log(`Bad sales for ${bookTitle}:`, err.message);
         }
 
         // construct series info
@@ -219,7 +169,7 @@ async function processCsv(csvSlug) {
                     asin: trimIfExists(row["Amazon Series ASIN"])
                 });
             } catch (err) {
-                console.log(`Bad series info in ${csvSlug} index ${i}:`, err.message);;
+                console.log(`Bad series info for ${bookTitle}:`, err.message);;
                 seriesCount = 0;
             }
         }
@@ -269,8 +219,6 @@ async function processCsv(csvSlug) {
 
         try {
             book = new Book({
-                sourceCsvSlug: csvSlug,
-                sourceCsvRowNum: i,
                 author: row["Author name"],
                 title: bookTitle,
                 bookType: row["I am submitting a..."],
@@ -283,34 +231,20 @@ async function processCsv(csvSlug) {
                 bingoTags: bingoTags,
                 awardTags: awardsTags || []
             });
-            await book.fetchCover();
         } catch (err) {
-            console.log(`Bad book in ${csvSlug} index ${i} (${bookTitle}):`, err.message);
+            console.log(`Bad book (${bookTitle}): `, err.message);
             return;
         }
         books.push(book);
     });
 
-    await Promise.all(rowPromises);
+    console.log(`${books.length} books processed`);
 
-    console.log(`From ${csvSlug}: ${books.length} books`);
     return books;
 }
 
 export default async function () {
-    let books = [];
-
-    let csvPromises = csvSlugs.map(async (csvSlug) => {
-        let booksFromCsv = await processCsv(csvSlug);
-        
-        booksFromCsv.forEach((book) => {
-            books.push(book);
-        });
-    });
-
-    await Promise.all(csvPromises);
-
-    console.log(`Total books: ${books.length}`);
+    let books = await processData();
 
     return books;
 }
