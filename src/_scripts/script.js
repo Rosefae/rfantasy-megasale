@@ -26,6 +26,7 @@ for (var i = bookTemplates.length - 1; i > 0; i--) {
 }
 
 const bookCards = booksList.querySelectorAll('.book');
+const bookCardImgs = booksList.querySelectorAll('.book__image img[data-src]');
 
 const bookEmptyMsg = document.querySelector('.empty-message');
 
@@ -252,11 +253,30 @@ function setFilter() {
     // set current filter configuration to localStorage
     let currentFilterString = JSON.stringify({
         textFilter: textFilter,
-        availabilityFilters: availabilityFilters
+        availabilityFilters: availabilityFilters,
+        priceFilter: priceFilter,
+        booktypeFilter: booktypeFilter
     });
     localStorage.setItem("megasaleFilter", currentFilterString);
 }
 
+// card intersection observer
+let observer = new IntersectionObserver((entries, self) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.setAttribute("src", entry.target.dataset.src);
+            self.unobserve(entry.target)
+        }
+    });
+}, {
+    root: document.documentElement,
+    rootMargin: "0px",
+    threshold: 1.0
+});
+
+bookCardImgs.forEach(img => { observer.observe(img); });
+
+// Filter event listeners
 searchInput.addEventListener("input", setFilter);
 amazonSelect.addEventListener("change", setFilter);
 wideCheckboxes.forEach((el) => {
@@ -270,14 +290,14 @@ booktypeCheckboxes.forEach((el) => {
 });
 subscriptionCheckboxes.forEach((el) => {
     el.addEventListener("change", setFilter);
-})
+});
 
 const currentFilterObj = JSON.parse(localStorage.getItem("megasaleFilter"));
 
 // searchInput.value = currentFilterObj.textFilter;
 // removing this because it feels weird as a UX
 
-if (currentFilterObj) {
+try {
     if (currentFilterObj.availabilityFilters.len > 0) {
         if (currentFilterObj.availabilityFilters[0].startsWith(zonLinkPrefix)) {
             let amazonMarketPrefixed = currentFilterObj.availabilityFilters.shift();
@@ -291,6 +311,26 @@ if (currentFilterObj) {
             checkbox.checked = true;
         }
     });
+
+    subscriptionCheckboxes.forEach((checkbox) => {
+        if (currentFilterObj.availabilityFilters.includes(subscriptionPrefix + checkbox.value)) {
+            checkbox.checked = true;
+        }
+    });
+
+    priceCheckboxes.forEach((checkbox) => {
+        if (currentFilterObj.priceFilter.includes(checkbox.value)) {
+            checkbox.checked = true;
+        }
+    });
+
+    booktypeCheckboxes.forEach((checkbox) => {
+        if (currentFilterObj.booktypeFilter.includes(checkbox.value)) {
+            checkbox.checked = true;
+        }
+    })
+} catch (e) {
+    console.log("Missing or malformed currentFilterObj from local storage");
 }
 
 setFilter();

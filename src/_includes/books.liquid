@@ -5,8 +5,8 @@
                 data-title="{{book.title | downcase}}" data-author="{{book.author | downcase}}"
                 data-saleprice="{{book.salePrice | uglify}}" data-booktype="{{book.bookType | uglify}}"
             >
-                <div class="book__image" data-src="/_assets/covers/processed/{{book.coverFilename}}">
-                    <img loading="lazy" src="/_assets/covers/processed/{{book.coverFilename}}" alt=" " aria-hidden="true" />
+                <div class="book__image">
+                    <img loading="lazy" data-src="/_assets/covers/processed/{{book.coverFilename}}" alt=" " aria-hidden="true" />
                 </div>
                 <div class="book__title">
                     {{book.title}}
