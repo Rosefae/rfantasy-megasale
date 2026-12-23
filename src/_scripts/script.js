@@ -263,9 +263,16 @@ function setFilter() {
 // card intersection observer
 let observer = new IntersectionObserver((entries, self) => {
     entries.forEach(entry => {
+        let img = entry.target
         if (entry.isIntersecting) {
-            entry.target.setAttribute("src", entry.target.dataset.src);
-            self.unobserve(entry.target)
+            clearTimeout(img.unloadTimer);
+            if (!img.hasAttribute("src")) img.setAttribute("src", entry.target.dataset.src);
+        } else {
+            // slight delay for rapid changes in intersection
+            clearTimeout(img.unloadTimer);
+            img.unloadTimer = setTimeout(() => {
+                img.removeAttribute("src");
+            }, 300);
         }
     });
 }, {
