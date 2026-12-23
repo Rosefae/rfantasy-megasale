@@ -37,6 +37,17 @@
                 Filter by Availability
             </legend>
 
+            <fieldset class="availability__wide">
+                <legend class="sr-only">Wide Marketplaces</legend>
+            
+                {%- for market in wide_marketplaces -%}
+                <label class="checkbox wide-checkbox">
+                    <input type="checkbox" name="filter-{{market.uglyName}}" value="{{market.uglyName}}">
+                    <span>{{market.niceName}}</span>
+                </label>
+                {%- endfor -%}
+            </fieldset>
+
             <label class="availability__amazon amazon-select">
                 <span class="amazon-select__label">Amazon Marketplace:</span>
                 <select class="amazon-select__select" name="filter-amazon">
@@ -49,13 +60,13 @@
                 </select>
             </label>
 
-            <fieldset class="availability__wide">
-                <legend class="sr-only">Wide Marketplaces</legend>
-
-                {%- for market in wide_marketplaces -%}
+            <fieldset class="availability__subscriptions">
+                <legend class="sr-only">Subscription Services</legend>
+            
+                {%- for service in subscription_services -%}
                 <label class="checkbox wide-checkbox">
-                    <input type="checkbox" name="filter-{{market.uglyName}}" value="{{market.uglyName}}">
-                    <span>{{market.niceName}}</span>
+                    <input type="checkbox" name="filter-{{service | uglify}}" value="{{service | uglify}}">
+                    <span>{{service}}</span>
                 </label>
                 {%- endfor -%}
             </fieldset>

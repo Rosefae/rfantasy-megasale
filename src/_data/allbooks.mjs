@@ -5,6 +5,7 @@ import {
 } from '../../utils.mjs';
 
 import bingoSquares from "./bingo_squares.json" with { type: "json" }
+import subscriptionServices from "./subscription_services.json" with { type: "json" }
 
 class Book {
     constructor({
@@ -17,6 +18,7 @@ class Book {
         originalPrice = "",
         seriesCount = 0,
         seriesSalesLinks = null, // SalesLinks object
+        subscriptionServices = [],
         bingoTags = [],
         awardTags = []
     } = {}) {
@@ -37,6 +39,7 @@ class Book {
         this.originalPrice = originalPrice;
         this.hasSeries = seriesCount !== 0 && seriesSalesLinks !== null;
         this.seriesLinks = seriesSalesLinks;
+        this.subscriptionServices = subscriptionServices;
         this.bingoTags = bingoTags;
         this.awardTags = awardTags;
 
@@ -86,8 +89,6 @@ class SalesLinks {
         this.bn = bnLink;
         this.campfire = campfireLink;
         this.bookshoporg = bookshoporgLink;
-
-        console.log(this.asin);
     }
 }
 
@@ -202,6 +203,21 @@ async function processData() {
             }
         }
 
+        // Subscription services
+        let subscriptionsString = row["Is your book in a subscription service?"];
+        let subscriptions;
+
+        if (subscriptionsString !== "" && subscriptionsString !== "Not on a subscription service") {
+            subscriptions = subscriptionsString.split(",");
+            for (let i = 0; i < subscriptions.length; i++) {
+                subscriptions[i] = subscriptions[i].trim();
+            }
+
+            subscriptions.sort((a, b) => {
+                return subscriptionServices.indexOf(a) - subscriptionServices.indexOf(b);
+            });
+        }
+
         // call Book constructor & return
         let book;
 
@@ -216,6 +232,7 @@ async function processData() {
                 originalPrice: row["Original price of the book (in USD)"],
                 seriesCount: seriesCount,
                 seriesSalesLinks: seriesLinks || null,
+                subscriptionServices: subscriptions,
                 bingoTags: bingoTags,
                 awardTags: awardsTags || []
             });

@@ -11,6 +11,7 @@ backToTopBtn.addEventListener('click', backToTop);
 const searchInput = document.querySelector('input[name="filter-search"]');
 const amazonSelect = document.querySelector('select[name="filter-amazon"]');
 const wideCheckboxes = document.querySelectorAll('.availability__wide input[type="checkbox"]');
+const subscriptionCheckboxes = document.querySelectorAll('.availability__subscriptions input[type="checkbox"]');
 const priceCheckboxes = document.querySelectorAll('.filters__price input[type="checkbox"]');
 const booktypeCheckboxes = document.querySelectorAll('.filters__book-type input[type="checkbox"]');
 
@@ -28,7 +29,8 @@ const bookCards = booksList.querySelectorAll('.book');
 
 const bookEmptyMsg = document.querySelector('.empty-message');
 
-const zonLinkPrefix = "zon-"
+const zonLinkPrefix = "zon-",
+    subscriptionPrefix = "sub"
 
 function getSearchFilter() {
     // title/author search
@@ -83,6 +85,17 @@ function getAvailabilityFilter() {
         }
     });
 
+    // Subscriptions
+    subscriptionCheckboxes.forEach((sub) => {
+        if (sub.checked) {
+            booksList.dataset[subscriptionPrefix + sub.value] = true;
+            availabilities.push(subscriptionPrefix + sub.value);
+            wideChecked = true;
+        } else {
+            booksList.removeAttribute("data-" + subscriptionPrefix + sub.value);
+        }
+    });
+
     // Amazon marketplace
     let amazonMarket = amazonSelect.value;
 
@@ -122,12 +135,27 @@ function isBookMatchAvailability(book, availabilities) {
     }
 
     for (const store of availabilities) {
-        let storeLink = book.querySelector(`.book__link[data-market="${store}"]`);
-        if (storeLink) {
-            return true;
+        if (store.startsWith(subscriptionPrefix)) {
+            if (book.querySelectorAll(`[data-subscription="${store.slice(3)}"]`).length > 0) {
+                return true;
+            }
+        } else {
+            let storeLink = book.querySelector(`.book__link[data-market="${store}"]`);
+            if (storeLink) {
+                return true;
+            }
         }
     }
 
+    return false;
+}
+
+function isBookMatchSubscription(book, subscriptions) {
+    for (const sub of subscriptions) {
+        if (book.querySelectorAll(`[data-subscription="${sub}"]`).length > 0) {
+            return true;
+        }
+    }
     return false;
 }
 
@@ -238,6 +266,9 @@ priceCheckboxes.forEach((el) => {
     el.addEventListener("change", setFilter);
 });
 booktypeCheckboxes.forEach((el) => {
+    el.addEventListener("change", setFilter);
+});
+subscriptionCheckboxes.forEach((el) => {
     el.addEventListener("change", setFilter);
 })
 

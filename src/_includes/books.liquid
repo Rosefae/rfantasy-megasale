@@ -23,12 +23,16 @@
                         (series on sale)
                     {% endif %}
                 </div>
+                {%- if book.awardTags.size > 0 -%}
                 <div class="book__tags book__tags--awards">
                     {%- for award in book.awardTags -%}
                     <span class="book__tag">{{award}}</span>
                     {%- endfor -%}
                 </div>
+                {%- endif -%}
+                {%- if book.bingoTags.size > 0 -%}
                 <div class="book__tags book__tags--bingo bingo-tags">
+                    <div class="bingo-tags__heading book__subheading">r/fantasy 2026 Bingo Squares</div>
                     {%- for bingo in book.bingoTags -%}
                     <span class="book__tag book__tag--bingo bingo-tags__tag"
                         data-bingo-name="{{bingo.name}}"
@@ -40,19 +44,23 @@
                     </span>
                     {%- endfor -%}
                 </div>
+                {%- endif -%}
+
                 {%- assign salesLinks = book.salesLinks -%}
                 {%- if book.hasSeries -%}
                     {%- assign salesLinks = book.seriesLinks -%}
                 {%- endif -%}
 
-                {%- if salesLinks.direct != "" -%}
-                <div class="book__direct-link book__link" data-market="direct">
-                    <a href="{{salesLinks.direct}}" target="_blank">
-                        <span class="book__link-text">Buy <span class="sr-only">{{book.title}} </span>Direct from Author</span>
-                    </a>
-                </div>
-                {%- endif -%}
+                
                 <ul class="book__links">
+                    {%- if salesLinks.direct != "" -%}
+                    <li class="book__direct-link book__link" data-market="direct">
+                        <a href="{{salesLinks.direct}}" target="_blank">
+                            <span class="book__link-text">Buy <span class="sr-only">{{book.title}} </span>Direct from Author</span>
+                            <span class="book__link-logo" aria-hidden="true">🛒</span>
+                        </a>
+                    </li>
+                    {%- endif -%}
                     {%- if salesLinks.kobo != "" -%}
                     <li class="book__link book__link-wide" data-market="kobo">
                         <a href="{{salesLinks.kobo}}" target="_blank">
@@ -150,6 +158,24 @@
                         {%- endfor -%}
                     {%- endif -%}
                 </ul>
+
+                {%- if book.subscriptionServices.size > 0 -%}
+                    <div class="book__subscriptions">
+                        Also available on
+                        {% for sub in book.subscriptionServices %}
+                            <span class="book__subscription" data-subscription="{{sub | uglify}}">{{sub}}</span>
+                            {%- if book.subscriptionServices.size == 2 -%}
+                                {%- unless forloop.last -%}
+                                &#32;and 
+                                {%- endunless -%}
+                            {%- else -%}
+                                {%- unless forloop.last -%}
+                                ,
+                                {%- endunless -%}
+                            {%- endif -%}
+                        {% endfor %}
+                    </div>
+                {%- endif -%}
             </li>
         </template>
     {%- endfor -%}

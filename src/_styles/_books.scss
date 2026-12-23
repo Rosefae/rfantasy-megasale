@@ -65,6 +65,11 @@
         text-transform: uppercase;
     }
 
+    &__subheading {
+        margin-bottom: 0.5rem;
+        font-weight: 800;
+    }
+
     &__tags {
         margin-bottom: 0.7rem;
 
@@ -100,10 +105,6 @@
                 text-decoration: none;
             }
         }
-    }
-
-    &__direct-link {
-        font-weight: 800;
     }
 
     &__links {
@@ -144,6 +145,12 @@
     &__link-logo {
         vertical-align: middle;
         height: 0.9em;
+        line-height: 1;
+    }
+
+    &__subscriptions {
+        font-weight: 600;
+        margin: 0.5rem 0;
     }
 }
 
