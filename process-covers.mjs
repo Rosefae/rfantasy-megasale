@@ -39,7 +39,21 @@ import {
 
 //         if (remoteUrl === "") return;
 
-//         // TODO
+//         try {
+//             const imgResponse = await axios({
+//                 method: "get",
+//                 url: remoteUrl,
+//                 responseType: "arraybuffer",
+//                 timeout: 10000
+//             });
+
+//             await sharp(Buffer.from(imgResponse.data, "binary"))
+//                 .jpeg()
+//                 .toFile(coversDirPath + "originals/" + coverSlug + ".jpg");
+//         } catch (e) {
+//             console.log(`Couldn't fetch cover for ${title} by ${author} (${remoteUrl})`);
+//             console.log(e.message);
+//         }
 //     });
 // }
 
@@ -74,5 +88,7 @@ async function processOriginals() {
     });
 }
 
+// fixOriginalsFileName();
+// fetchOriginalsFromUrl();
 processOriginals();
 
