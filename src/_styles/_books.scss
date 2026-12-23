@@ -94,6 +94,11 @@
             border: 1px solid utils.$tag-background;
             color: inherit;
             text-shadow: utils.$card-text-inset;
+
+            abbr {
+                font-size: 0.8em;
+                text-decoration: none;
+            }
         }
     }
 

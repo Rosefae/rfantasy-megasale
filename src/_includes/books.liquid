@@ -25,16 +25,15 @@
                     <span class="book__tag">{{award}}</span>
                     {%- endfor -%}
                 </div>
-                <div class="book__tags book__tags--bingo">
+                <div class="book__tags book__tags--bingo bingo-tags">
                     {%- for bingo in book.bingoTags -%}
-                    <span class="book__tag book__tag--bingo"
+                    <span class="book__tag book__tag--bingo bingo-tags__tag"
                         data-bingo-name="{{bingo.name}}"
                         data-bingo-hardmode="{{bingo.isHardmode}}">
                         {{bingo.name}}
-                        {%- if bingo.isHardmode -%}
-                            &nbsp;★
-                            <span class="sr-only">(hard mode)</span>
-                        {%- endif -%}
+                        {% if bingo.isHardmode %}
+                            <abbr title="Hard Mode" class="bingo-tags__hm">(HM)</abbr>
+                        {% endif %}
                     </span>
                     {%- endfor -%}
                 </div>
