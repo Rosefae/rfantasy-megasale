@@ -1,5 +1,7 @@
 import sharp from 'sharp';
 import { glob, globSync } from 'glob';
+// import { rename, readdir } from 'node:fs/promises';
+// import path from 'node:path';
 
 import {
     coversDirPath,
@@ -8,7 +10,21 @@ import {
     readAllCsvs
 } from "./utils.mjs";
 
-readAllCsvs(async (row, i) => {
+// async function fixOriginalsFileName() {
+//     const files = await readdir(coversDirPath + "originals");
+//     console.log(files);
+//     for (let file of files) {
+//         const oldPath = path.join(coversDirPath + "originals", file);
+//         const { dir, name, ext } = path.parse(oldPath);
+//         const stringSplit = name.split("-"),
+//             title = stringSplit[0],
+//             author = stringSplit[1];
+//         const newName = getCoverSlug(author, title);
+//         await rename(oldPath, path.join(dir, newName + ext));
+//     }
+// }
+
+readAllCsvs(async (row) => {
     let title = trimIfExists(row["Book Title"]);
     if (title === "") {
         return;
@@ -17,7 +33,7 @@ readAllCsvs(async (row, i) => {
     let author = trimIfExists(row["Author name"]);
     let coverSlug = getCoverSlug(author, title);
 
-    let coverGlob = `${coversDirPath}originals/${coverSlug}.{png,jpg,jpeg}`,
+    let coverGlob = `${coversDirPath}originals/${coverSlug}.{png,jpg,jpeg,gif}`,
         coverPaths = await glob(coverGlob),
         coverPath = coverPaths[0];
     
