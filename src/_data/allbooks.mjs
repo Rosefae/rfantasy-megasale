@@ -3,6 +3,14 @@ import axios from 'axios';
 import sharp from 'sharp';
 import { readFile } from 'fs'; 
 
+import {
+    csvDirPath,
+    coversDirPath,
+    getCoverSlug,
+    trimIfExists,
+    readCsv
+} from '../../utils.mjs';
+
 const csvSlugs = [
     "form-responses",
     "spacewizard",
@@ -44,21 +52,6 @@ const bingoSquares = [
     "Author of Color"
 ];
 
-function csvSlugToPath(slug) {
-    return `src/_data/raw/${slug}.csv`;
-}
-
-function getCoverDestPath(id) {
-    return `dist/_assets/covers/${id}.jpg`;
-}
-
-function trimIfExists(s) {
-    if (s) {
-        return s.trim();
-    }
-    return "";
-}
-
 class Book {
     constructor({
         sourceCsvSlug = "",
@@ -99,7 +92,8 @@ class Book {
 
         let id = this.constructor.generateID(sourceCsvSlug, sourceCsvRowNum);
         this.id = id;
-        this.coverSourceUrl = coverSourceUrl;
+
+        this.coverFilename = getCoverSlug(author, title) + ".jpg";
     }
 
     static generateID(sourceCsvSlug, sourceCsvRowNum) {
@@ -173,7 +167,7 @@ class SalesLinks {
 }
 
 async function processCsv(csvSlug) {
-    let csvPath = csvSlugToPath(csvSlug);
+    let csvPath = csvDirPath + csvSlug + ".csv";
 
     let processed = await csv({
         noheader: false,
