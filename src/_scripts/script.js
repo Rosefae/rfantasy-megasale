@@ -13,11 +13,12 @@ const amazonSelect = document.querySelector('select[name="filter-amazon"]');
 const wideCheckboxes = document.querySelectorAll('.availability__wide input[type="checkbox"]');
 
 const booksList = document.querySelector('.books'),
-    bookTemplates = document.querySelectorAll('.book-template');
+    bookTemplates = Array.from(document.querySelectorAll('.book-template'));
 // Randomize
-for (var i = bookTemplates.length; i >= 0; i--) {
-    let randomIndex = Math.random() * i | 0;
+for (var i = bookTemplates.length - 1; i > 0; i--) {
+    let randomIndex = Math.floor(Math.random() * bookTemplates.length);
     let newCard = document.importNode(bookTemplates[randomIndex].content, true);
+    bookTemplates.splice(randomIndex, 1);
     booksList.appendChild(newCard);
 }
 
