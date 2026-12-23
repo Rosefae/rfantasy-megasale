@@ -1,6 +1,6 @@
 <ul class="books">
     {%- for book in allbooks -%}
-        {% comment %} <template class="book-template" data-book-id="{{book.id}}"> {% endcomment %}
+        <template class="book-template" data-book-id="{{book.id}}">
             <li class="book"
                 data-title="{{book.title | downcase}}" data-author="{{book.author | downcase}}"
             >
@@ -141,6 +141,6 @@
                     {%- endif -%}
                 </ul>
             </li>
-        {% comment %} </template> {% endcomment %}
+        </template>
     {%- endfor -%}
 </ul>
