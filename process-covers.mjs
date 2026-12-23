@@ -53,7 +53,7 @@ async function processOriginals() {
         let author = trimIfExists(row["Author name"]);
         let coverSlug = getCoverSlug(author, title);
 
-        let coverGlob = `${coversDirPath}originals/${coverSlug}.{png,jpg,jpeg,gif}`,
+        let coverGlob = `${coversDirPath}originals/${coverSlug}.{png,jpg,jpeg,gif,webp}`,
             coverPaths = await glob(coverGlob),
             coverPath = coverPaths[0];
 

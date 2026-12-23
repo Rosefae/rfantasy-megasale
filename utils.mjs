@@ -10,7 +10,7 @@ export function slugify(s) {
     let result = "";
     for (let c of s) {
         c = c.toLowerCase();
-        if ('a' <= c && c <= 'z') {
+        if (('a' <= c && c <= 'z') || ('0' <= c && c <= '9')) {
             result += c;
         }
     }
