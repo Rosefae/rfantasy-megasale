@@ -4,6 +4,19 @@
     display: flex;
     flex-direction: column;
     align-items: center;
+
+    &__section {
+        display: block;
+        border: none;
+        margin: 0 0 1.5rem;
+    }
+
+    &__heading {
+        display: block;
+        font-size: 1.2rem;
+        font-family: utils.$font-accent;
+        margin-bottom: 0.7em;
+    }
 }
 
 fieldset {
@@ -12,19 +25,7 @@ fieldset {
     margin: 0;
 }
 
-.search,
-.availability {
-    display: block;
-    border: none;
-    margin: 0 0 1.5rem;
-
-    &__label {
-        display: block;
-        font-size: 1.2rem;
-        font-family: utils.$font-accent;
-        margin-bottom: 0.7em;
-    }
-
+.availability {    
     &__amazon {
         display: block;
         margin-bottom: 0.8em;
@@ -110,6 +111,18 @@ fieldset {
 
 .books[data-storefilter] {
     .book:not(.availability-match) {
+        display: none;
+    }
+}
+
+.books[data-pricefilter] {
+    .book:not(.price-match) {
+        display: none;
+    }
+}
+
+.books[data-booktypefilter] {
+    .book:not(.booktype-match) {
         display: none;
     }
 }

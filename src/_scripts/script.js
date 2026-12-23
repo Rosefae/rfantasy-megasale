@@ -11,6 +11,8 @@ backToTopBtn.addEventListener('click', backToTop);
 const searchInput = document.querySelector('input[name="filter-search"]');
 const amazonSelect = document.querySelector('select[name="filter-amazon"]');
 const wideCheckboxes = document.querySelectorAll('.availability__wide input[type="checkbox"]');
+const priceCheckboxes = document.querySelectorAll('.filters__price input[type="checkbox"]');
+const booktypeCheckboxes = document.querySelectorAll('.filters__book-type input[type="checkbox"]');
 
 const booksList = document.querySelector('.books'),
     bookTemplates = Array.from(document.querySelectorAll('.book-template'));
@@ -30,7 +32,7 @@ const zonLinkPrefix = "zon-"
 
 function getSearchFilter() {
     // title/author search
-    var textFilter = searchInput.value.trim().toLowerCase();
+    let textFilter = searchInput.value.trim().toLowerCase();
     return textFilter;
 }
 
@@ -49,9 +51,25 @@ function isBookMatchSearch(book, query) {
     }
 }
 
+function getSimpleCheckboxFilter(checkboxes, attrname) {
+    let selected = [];
+
+    checkboxes.forEach((box) => {
+        if (box.checked) {
+            booksList.dataset[attrname + box.value] = true;
+            selected.push(box.value);
+        }
+        else {
+            booksList.removeAttribute("data-" + attrname + box.value);
+        }
+    });
+
+    return selected;
+}
+
 function getAvailabilityFilter() {
-    var availabilities = [];
-    var wideChecked = false;
+    let availabilities = [];
+    let wideChecked = false;
 
     // Wide markets
     wideCheckboxes.forEach((wide) => {
@@ -66,7 +84,7 @@ function getAvailabilityFilter() {
     });
 
     // Amazon marketplace
-    var amazonMarket = amazonSelect.value;
+    let amazonMarket = amazonSelect.value;
 
     if (amazonMarket == "default") {
         if (wideChecked) {
@@ -103,7 +121,7 @@ function isBookMatchAvailability(book, availabilities) {
         }
     }
 
-    for (let store of availabilities) {
+    for (const store of availabilities) {
         let storeLink = book.querySelector(`.book__link[data-market="${store}"]`);
         if (storeLink) {
             return true;
@@ -111,6 +129,13 @@ function isBookMatchAvailability(book, availabilities) {
     }
 
     return false;
+}
+
+function isBookMatchAnyOfThese(book, selectedValues, dataName) {
+    for (const v of selectedValues) {
+        if (book.dataset[dataName] === v) return true;
+    }
+    return false
 }
 
 function isAtLeastOneBookShown() {
@@ -128,6 +153,8 @@ function isAtLeastOneBookShown() {
 function setFilter() {
     const textFilter = getSearchFilter();
     const availabilityFilters = getAvailabilityFilter();
+    const priceFilter = getSimpleCheckboxFilter(priceCheckboxes, "price");
+    const booktypeFilter = getSimpleCheckboxFilter(booktypeCheckboxes, "booktype");
 
     if (textFilter) {
         booksList.dataset.query = textFilter;
@@ -143,6 +170,20 @@ function setFilter() {
         booksList.removeAttribute("data-storefilter");
     }
 
+    if (priceFilter.length > 0) {
+        booksList.dataset.pricefilter = true;
+    }
+    else {
+        booksList.removeAttribute("data-pricefilter");
+    }
+
+    if (booktypeFilter.length > 0) {
+        booksList.dataset.booktypefilter = true;
+    }
+    else {
+        booksList.removeAttribute("data-booktypefilter");
+    }
+
     bookCards.forEach((book) => {
         if (isBookMatchSearch(book, textFilter)) {
             book.classList.add("search-match");
@@ -156,6 +197,20 @@ function setFilter() {
         }
         else {
             book.classList.remove("availability-match");
+        }
+
+        if (isBookMatchAnyOfThese(book, priceFilter, "saleprice")) {
+            book.classList.add("price-match");
+        }
+        else {
+            book.classList.remove("price-match");
+        }
+
+        if (isBookMatchAnyOfThese(book, booktypeFilter, "booktype")) {
+            book.classList.add("booktype-match");
+        }
+        else {
+            book.classList.remove("booktype-match");
         }
     });
 
@@ -179,6 +234,12 @@ amazonSelect.addEventListener("change", setFilter);
 wideCheckboxes.forEach((el) => {
     el.addEventListener("change", setFilter);
 });
+priceCheckboxes.forEach((el) => {
+    el.addEventListener("change", setFilter);
+});
+booktypeCheckboxes.forEach((el) => {
+    el.addEventListener("change", setFilter);
+})
 
 const currentFilterObj = JSON.parse(localStorage.getItem("megasaleFilter"));
 

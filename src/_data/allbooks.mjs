@@ -93,13 +93,13 @@ async function processData() {
     let books = [];
 
     await readAllCsvs(async (row) => {
-        let bookTitle = trimIfExists(row["Book Title"]);
+        let bookTitle = row["Book Title"];
         if (bookTitle === "") {
            return;
         }
 
         // normalize sale price
-        let salePrice = trimIfExists(row["Sale price for the Megasale (in USD)"]);
+        let salePrice = row["Sale price for the Megasale (in USD)"];
         if (salePrice === "") {
             console.log("Missing sale price for " + bookTitle);
             return;
@@ -111,43 +111,48 @@ async function processData() {
         let salesLinks;
         try {
             salesLinks = new SalesLinks({
-                ubl: trimIfExists(row["Universal Book Link (UBL) or Landing Page"]),
-                directLink: trimIfExists(row["Direct"]),
-                itchioLink: trimIfExists(row["Itch.io"]),
-                koboLink: trimIfExists(row["Kobo"]),
-                smashwordsLink: trimIfExists(row["Smashwords"]),
-                googlePlayLink: trimIfExists(row["Google Play"]),
-                appleLink: trimIfExists(row["Apple"]),
-                bnLink: trimIfExists(row["Barnes & Noble"]),
-                campfireLink: trimIfExists(row["Campfire"]),
-                bookshoporgLink: trimIfExists(row["Bookshop.org"]),
-                asin: trimIfExists(row["ASIN"]),
+                ubl: row["Universal Book Link (UBL) or Landing Page"],
+                directLink: row["Direct"],
+                itchioLink: row["Itch.io"],
+                koboLink: row["Kobo"],
+                smashwordsLink: row["Smashwords"],
+                googlePlayLink: row["Google Play"],
+                appleLink: row["Apple"],
+                bnLink: row["Barnes & Noble"],
+                campfireLink: row["Campfire"],
+                bookshoporgLink: row["Bookshop.org"],
+                asin: row["ASIN"],
             });
         } catch (err) {
             console.log(`Bad sales for ${bookTitle}:`, err.message);
         }
 
         // construct series info
+        let bookType = row["I am submitting a..."];
         let seriesCount = parseInt(row["Total number of books in the series which will be on sale"]) || 0;
         let seriesLinks;
 
         if (seriesCount > 1) {
             try {
                 seriesLinks = new SalesLinks({
-                    directLink: trimIfExists(row["Direct Series URL"]),
-                    itchioLink: trimIfExists(row["Itch.io Series URL"]),
-                    koboLink: trimIfExists(row["Kobo Series URL"]),
-                    smashwordsLink: trimIfExists(row["Smashwords Series URL"]),
-                    googlePlayLink: trimIfExists(row["Google Play Series URL"]),
-                    appleLink: trimIfExists(row["Apple Series URL"]),
-                    bnLink: trimIfExists(row["Barnes & Noble Series URL"]),
-                    campfireLink: trimIfExists(row["Campfire Series URL"]),
-                    asin: trimIfExists(row["Amazon Series ASIN"])
+                    directLink: row["Direct Series URL"],
+                    itchioLink: row["Itch.io Series URL"],
+                    koboLink: row["Kobo Series URL"],
+                    smashwordsLink: row["Smashwords Series URL"],
+                    googlePlayLink: row["Google Play Series URL"],
+                    appleLink: row["Apple Series URL"],
+                    bnLink: row["Barnes & Noble Series URL"],
+                    campfireLink: row["Campfire Series URL"],
+                    asin: row["Amazon Series ASIN"]
                 });
             } catch (err) {
                 console.log(`Bad series info for ${bookTitle}:`, err.message);;
                 seriesCount = 0;
             }
+        }
+
+        if (seriesCount > 1) {
+            bookType = "Series";
         }
 
         // create bingo tags list
@@ -197,7 +202,7 @@ async function processData() {
             book = new Book({
                 author: row["Author name"],
                 title: bookTitle,
-                bookType: row["I am submitting a..."],
+                bookType: bookType,
                 coverSourceUrl: row["Cover image URL"] || row["Cover image"],
                 salePrice: salePrice,
                 salesLinks: salesLinks,

@@ -7,6 +7,18 @@ module.exports = async function (eleventyConfig) {
         accessGlobalData: true
     });
 
+    // Custom filters
+    eleventyConfig.addFilter("uglify", function (s) {
+        let result = "";
+        for (let c of s) {
+            c = c.toLowerCase();
+            if (('a' <= c && c <= 'z') || ('0' <= c && c <= '9')) {
+                result += c;
+            }
+        }
+        return result;
+    });
+
     // Copy assets and scripts
 
     eleventyConfig.addPassthroughCopy("src/_scripts");

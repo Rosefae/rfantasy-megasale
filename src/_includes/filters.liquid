@@ -1,13 +1,39 @@
 <aside class="filter-container">
     <h2 class="sr-only">Filters</h2>
     <form class="filters">
-        <label class="filters__search search">
-            <span class="search__label">Filter by Title or Author</span>
+        <label class="filters__search filters__section search">
+            <span class="filters__heading search__label">Filter by Title or Author</span>
             <input class="search__input" type="text" name="filter-search" placeholder="Start typing...">
         </label>
 
-        <fieldset class="filters__availability availability">
-            <legend class="availability__label">
+        <label class="filters__price filters__section price">
+            <legend class="filters__heading price__label">
+                Filter by Sale Price
+            </legend>
+
+            {%- for price in pricepoints -%}
+            <label class="checkbox">
+                <input type="checkbox" name="filter-{{price | uglify}}" value="{{price | uglify}}">
+                <span>{{price}}</span>
+            </label>
+            {%- endfor -%}
+        </label>
+
+        <label class="filters__book-type filters__section book-type">
+            <legend class="filters__heading book-type__label">
+                Filter by Book Type
+            </legend>
+        
+            {%- for type in booktypes -%}
+            <label class="checkbox">
+                <input type="checkbox" name="filter-{{type | uglify}}" value="{{type | uglify}}">
+                <span>{{type}}</span>
+            </label>
+            {%- endfor -%}
+        </label>
+
+        <fieldset class="filters__availability filters__section availability">
+            <legend class="filters__heading availability__label">
                 Filter by Availability
             </legend>
 

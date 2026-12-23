@@ -3,7 +3,7 @@
         <template class="book-template" data-book-id="{{book.id}}">
             <li class="book"
                 data-title="{{book.title | downcase}}" data-author="{{book.author | downcase}}"
-                data-saleprice="{{book.salePrice}}" data-booktype="{{book.bookType}}"
+                data-saleprice="{{book.salePrice | uglify}}" data-booktype="{{book.bookType | uglify}}"
             >
                 <div class="book__image">
                     <img loading="lazy" src="/_assets/covers/processed/{{book.coverFilename}}" alt=" " aria-hidden="true" />
