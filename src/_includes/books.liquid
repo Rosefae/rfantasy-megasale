@@ -13,11 +13,24 @@
                 <div class="book__author">
                     {{book.author}}
                 </div>
-                {% comment %} <div class="book__tags">
-                    {%- if book.spfboCohort != "" -%}
-                    <span class="book__tag">{{book.spfboCohort}}</span>
-                    {%- endif -%}
-                </div> {% endcomment %}
+                <div class="book__tags book__tags--awards">
+                    {%- for award in book.awardTags -%}
+                    <span class="book__tag">{{award}}</span>
+                    {%- endfor -%}
+                </div>
+                <div class="book__tags book__tags--bingo">
+                    {%- for bingo in book.bingoTags -%}
+                    <span class="book__tag book__tag--bingo"
+                        data-bingo-name="{{bingo.name}}"
+                        data-bingo-hardmode="{{bingo.isHardmode}}">
+                        {{bingo.name}}
+                        {%- if bingo.isHardmode -%}
+                            &nbsp;★
+                            <span class="sr-only">(hard mode)</span>
+                        {%- endif -%}
+                    </span>
+                    {%- endfor -%}
+                </div>
                 {%- assign salesLinks = book.salesLinks -%}
                 {%- if book.hasSeries -%}
                     {%- assign salesLinks = book.seriesLinks -%}

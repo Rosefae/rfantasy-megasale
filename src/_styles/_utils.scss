@@ -26,6 +26,9 @@ $card-transform-hover: scale(1.008) translatey(-0.1rem);
 $card-transition: 0.1s ease-out;
 $card-transition-properties: box-shadow, backdrop-filter, transform;
 
+$tag-background: var(--text-color);
+$tag-foreground: #{color.change($color-black, $alpha: 0.9)};
+
 @font-face {
   font-family: 'Raleway';
   font-style: normal;
@@ -50,10 +53,10 @@ $card-transition-properties: box-shadow, backdrop-filter, transform;
     --card-border-color: #{color.change($color-white, $alpha: 0.1)};
 
     --text-inset: 
-        1px 1px 0 rgba(255, 255, 255, 0.2),
-        -1px 1px 0 rgba(255, 255, 255, 0.2),
+        1px 1px 0 rgba(255, 255, 255, 0.1),
+        -1px 1px 0 rgba(255, 255, 255, 0.1),
         1px -1px 0 rgba(0, 0, 0, 0.1),
-        -1px -1px 0 rgba(0, 0, 0, 0.2);
+        -1px -1px 0 rgba(0, 0, 0, 0.1);
 
     // @media (prefers-color-scheme: dark) {
     // 	--bg-color: #333;

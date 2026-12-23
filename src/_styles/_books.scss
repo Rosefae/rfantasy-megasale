@@ -56,24 +56,37 @@
 
     // May reuse this for genre tags next year
 
-    // &__tags {
-    //     margin-bottom: 0.7rem;
+    &__tags {
+        margin-bottom: 0.7rem;
 
-    //     &:empty {
-    //         margin-bottom: 0;
-    //     }
-    // }
+        &:empty {
+            margin-bottom: 0;
+        }
+    }
 
-    // &__tag {
-    //     display: inline-block;
-    //     font-size: 0.8rem;
-    //     font-weight: 800;
-    //     background-color: var(--text-color);
-    //     color: var(--bg-color);
-    //     padding: 0.4em;
-    //     border-radius: 0.2em;
-    //     line-height: 1;
-    // }
+    &__tag {
+        display: inline-block;
+        font-size: 0.8rem;
+        font-weight: 800;
+        background-color: utils.$tag-background;
+        color: utils.$tag-foreground;
+        padding: 0.4em;
+        border-radius: 0.2em;
+        line-height: 1;
+        margin-bottom: 0.3rem;
+        text-shadow: none;
+
+        &:not(:last-child) {
+            margin-right: 0.3rem;
+        }
+
+        &--bingo {
+            background-color: transparent;
+            border: 1px solid utils.$tag-background;
+            color: inherit;
+            text-shadow: utils.$card-text-inset;
+        }
+    }
 
     &__direct-link {
         font-weight: 800;
