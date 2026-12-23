@@ -54,7 +54,16 @@
         font-family: utils.$font-accent;
     }
 
-    // May reuse this for genre tags next year
+    &__sale-price {
+        font-weight: 800;
+        margin-bottom: 0.3rem;
+    }
+
+    &__book-type {
+        margin-bottom: 0.8rem;
+        font-size: 0.8rem;
+        text-transform: uppercase;
+    }
 
     &__tags {
         margin-bottom: 0.7rem;

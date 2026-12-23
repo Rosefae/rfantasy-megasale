@@ -1,5 +1,9 @@
 [
     {
+        "niceName": "Direct from Author",
+        "uglyName": "direct"
+    },
+    {
         "niceName": "Kobo",
         "uglyName": "kobo"
     },

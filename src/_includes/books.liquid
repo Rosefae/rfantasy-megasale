@@ -3,6 +3,7 @@
         <template class="book-template" data-book-id="{{book.id}}">
             <li class="book"
                 data-title="{{book.title | downcase}}" data-author="{{book.author | downcase}}"
+                data-saleprice="{{book.salePrice}}" data-booktype="{{book.bookType}}"
             >
                 <div class="book__image">
                     <img loading="lazy" src="/_assets/covers/processed/{{book.coverFilename}}" alt=" " aria-hidden="true" />
@@ -12,6 +13,12 @@
                 </div>
                 <div class="book__author">
                     {{book.author}}
+                </div>
+                <div class="book__sale-price">
+                    {{book.salePrice}}
+                </div>
+                <div class="book__book-type">
+                    {{book.bookType}}
                 </div>
                 <div class="book__tags book__tags--awards">
                     {%- for award in book.awardTags -%}

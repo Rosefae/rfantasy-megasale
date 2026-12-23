@@ -98,6 +98,16 @@ async function processData() {
            return;
         }
 
+        // normalize sale price
+        let salePrice = trimIfExists(row["Sale price for the Megasale (in USD)"]);
+        if (salePrice === "") {
+            console.log("Missing sale price for " + bookTitle);
+            return;
+        }
+        if (salePrice !== "FREE" && salePrice.charAt(0) !== "$") {
+            salePrice = "$" + salePrice;
+        }
+
         let salesLinks;
         try {
             salesLinks = new SalesLinks({
@@ -189,7 +199,7 @@ async function processData() {
                 title: bookTitle,
                 bookType: row["I am submitting a..."],
                 coverSourceUrl: row["Cover image URL"] || row["Cover image"],
-                salePrice: row["Sale price for the Megasale (in USD)"],
+                salePrice: salePrice,
                 salesLinks: salesLinks,
                 originalPrice: row["Original price of the book (in USD)"],
                 seriesCount: seriesCount,
