@@ -2,6 +2,7 @@ import sharp from 'sharp';
 import { glob, globSync } from 'glob';
 // import { rename, readdir } from 'node:fs/promises';
 // import path from 'node:path';
+// import axios from 'axios';
 
 import {
     coversDirPath,
@@ -24,31 +25,54 @@ import {
 //     }
 // }
 
-readAllCsvs(async (row) => {
-    let title = trimIfExists(row["Book Title"]);
-    if (title === "") {
-        return;
-    }
+// async function fetchOriginalsFromUrl() {
+//     readAllCsvs(async (row) => {
+//         let title = trimIfExists(row["Book Title"]);
+//         if (title === "") {
+//             return;
+//         }
 
-    let author = trimIfExists(row["Author name"]);
-    let coverSlug = getCoverSlug(author, title);
+//         let author = trimIfExists(row["Author name"]);
+//         let coverSlug = getCoverSlug(author, title);
 
-    let coverGlob = `${coversDirPath}originals/${coverSlug}.{png,jpg,jpeg,gif}`,
-        coverPaths = await glob(coverGlob),
-        coverPath = coverPaths[0];
-    
-    if (!coverPath) {
-        console.log("No file found for " + coverSlug);
-        return
-    }
+//         let remoteUrl = trimIfExists(row["Cover image"]) || trimIfExists(row["Cover image URL"]);
 
-    try {
-        await sharp(coverPath)
-            .resize({ width: 240, height: 240, fit: "inside", withoutEnlargement: true })
-            .jpeg({ quality: 30 })
-            .toFile(`${coversDirPath}processed/${coverSlug}.jpg`);
-    } catch (e) {
-        console.log("Error processing image for " + coverSlug);
-        console.log(e);
-    }
-});
+//         if (remoteUrl === "") return;
+
+//         // TODO
+//     });
+// }
+
+async function processOriginals() {
+    readAllCsvs(async (row) => {
+        let title = trimIfExists(row["Book Title"]);
+        if (title === "") {
+            return;
+        }
+
+        let author = trimIfExists(row["Author name"]);
+        let coverSlug = getCoverSlug(author, title);
+
+        let coverGlob = `${coversDirPath}originals/${coverSlug}.{png,jpg,jpeg,gif}`,
+            coverPaths = await glob(coverGlob),
+            coverPath = coverPaths[0];
+
+        if (!coverPath) {
+            console.log("No file found for " + coverSlug);
+            return
+        }
+
+        try {
+            await sharp(coverPath)
+                .resize({ width: 240, height: 240, fit: "inside", withoutEnlargement: true })
+                .jpeg({ quality: 30 })
+                .toFile(`${coversDirPath}processed/${coverSlug}.jpg`);
+        } catch (e) {
+            console.log("Error processing image for " + coverSlug);
+            console.log(e);
+        }
+    });
+}
+
+processOriginals();
+

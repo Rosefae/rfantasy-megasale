@@ -1,44 +1,10 @@
-import csv from 'csvtojson';
-import axios from 'axios';
-import sharp from 'sharp';
-import { readFile } from 'fs'; 
-
 import {
     getCoverSlug,
     readAllCsvs,
     trimIfExists
 } from '../../utils.mjs';
 
-// TODO: fetch bingo squares from the file dynamically
-// const bingoSquares = JSON.parse(await readFile("./bingo_squares.json", "utf-8", (err) => {
-//     console.error("Error loading bingo squares :(");
-// }));
-
-const bingoSquares = [
-    "Trans or Nonbinary Protagonist",
-    "Translated",
-    "Small Press/Self-Pub",
-    "Unusual Transportation",
-    "The Afterlife",
-    "Game Changer",
-    "Five Short Stories",
-    "Older Protagonist",
-    "Duology Part 1",
-    "Book Club or Readalong Book",
-    "Published in 2026",
-    "Explorers and Rangers",
-    "Duology Part 2",
-    "One-Word Title",
-    "Non-Human Protagonist",
-    "Middle Grade",
-    "First Contact",
-    "Murder Mystery",
-    "Cat Squasher",
-    "Feast Your Eyes on This",
-    "Published in the 70s",
-    "Politics and Court Intrigue",
-    "Author of Color"
-];
+import bingoSquares from "./bingo_squares.json" with { type: "json" }
 
 class Book {
     constructor({

@@ -31,6 +31,7 @@ export function trimIfExists(s) {
 export async function readCsv(csvPath, doForEachRow) {
     let processed = await csv({
         noheader: false,
+        flatKeys: true
     }).fromFile(csvPath);
 
     console.log("Processing " + csvPath);

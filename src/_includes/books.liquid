@@ -90,8 +90,24 @@
                         </a>
                     </li>
                     {%- endif -%}
-                    {% comment %} TODO: itch.io {% endcomment %}
-                    {% comment %} TODO: bookshop.org {% endcomment %}
+                    {%- if salesLinks.itchio != "" -%}
+                    <li class="book__link book__link-wide" data-market="itchio">
+                        <a href="{{salesLinks.itchio}}" target="_blank">
+                            <span class="sr-only">Get {{book.title}} on </span>
+                            <span class="book__link-text">itch.io</span>
+                            <img src="/_assets/icons/logos/itchio.png" class="book__link-logo" alt=" " aria-hidden="true" />
+                        </a>
+                    </li>
+                    {%- endif -%}
+                    {%- if salesLinks.bookshoporg != "" -%}
+                    <li class="book__link book__link-wide" data-market="bookshoporg">
+                        <a href="{{salesLinks.bookshoporg}}" target="_blank">
+                            <span class="sr-only">Get {{book.title}} on </span>
+                            <span class="book__link-text">Bookshop.org</span>
+                            <img src="/_assets/icons/logos/bookshoporg.png" class="book__link-logo" alt=" " aria-hidden="true" />
+                        </a>
+                    </li>
+                    {%- endif -%}
                     {%- if salesLinks.smashwords != "" -%}
                     <li class="book__link book__link-wide" data-market="smashwords">
                         <a href="{{salesLinks.smashwords}}" target="_blank">
@@ -101,8 +117,15 @@
                         </a>
                     </li>
                     {%- endif -%}
-
-                    {% comment %} TODO: campfire {% endcomment %}
+                    {%- if salesLinks.campfire != "" -%}
+                    <li class="book__link book__link-wide" data-market="campfire">
+                        <a href="{{salesLinks.campfire}}" target="_blank">
+                            <span class="sr-only">Get {{book.title}} on </span>
+                            <span class="book__link-text">Campfire</span>
+                            <img src="/_assets/icons/logos/campfire.png" class="book__link-logo" alt=" " aria-hidden="true" />
+                        </a>
+                    </li>
+                    {%- endif -%}
                 </ul>
             </li>
         {% comment %} </template> {% endcomment %}
