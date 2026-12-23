@@ -43,7 +43,7 @@ class Book {
         this.bingoTags = bingoTags;
         this.awardTags = awardTags;
 
-        this.coverFilename = getCoverSlug(author, title) + ".jpg";
+        this.coverFilename = getCoverSlug(author, title) + ".webp";
     }
 }
 

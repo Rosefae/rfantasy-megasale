@@ -79,8 +79,9 @@ async function processOriginals() {
         try {
             await sharp(coverPath)
                 .resize({ width: 240, height: 240, fit: "inside", withoutEnlargement: true })
-                .jpeg({ quality: 30 })
-                .toFile(`${coversDirPath}processed/${coverSlug}.jpg`);
+                // .jpeg({ quality: 30 })
+                .webp({ quality: 20 })
+                .toFile(`${coversDirPath}processed/${coverSlug}.webp`);
         } catch (e) {
             console.log("Error processing image for " + coverSlug);
             console.log(e);
