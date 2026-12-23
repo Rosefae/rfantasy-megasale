@@ -8,20 +8,19 @@ Page listing all the books for the r/fantasy MegaSale because Reddit posts have 
 
 ### Architecture / Optimization
 
-- [ ] Move logic from template to data JS
+- [x] Render cards after randomizing
 - [ ] Fix lazy-load to actually be lazy (be sure to test on iOS!)
-- [ ] Download + optimize cover images during build
 
 ### UI Changes
 
-- [ ] Tags for awards, r/fantasy bingo
-- [ ] itch.io as its own storefront instead of direct sale link
+- [x] Tags for awards, r/fantasy bingo
+- [x] itch.io as its own storefront instead of direct sale link
 - [x] Update footer to say "Listing page coded by 🖐️" or similar
-- [ ] Move Amazon links to below wide (both book card and filter)
+- [x] Move Amazon links to below wide (both book card and filter)
 - [ ] Make the search more forgiving of spaces / punctuation (nice to have) (look for fuzzy search libraries/packages?) -- Stretch goal / nice to have
 - [ ] Check if the ugly white square can be removed / reduced now that we're no longer pulling images from Amazon
 
-## Future To-dos
+## Modernize Codebase
 
 - [ ] Fresh update/install of 11ty and other node packages
 - [ ] Update `.elevety.js` to be ESM instead of CommonJS

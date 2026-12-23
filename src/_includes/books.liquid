@@ -44,29 +44,6 @@
                 </div>
                 {%- endif -%}
                 <ul class="book__links">
-                    {%- assign asin = salesLinks.asin -%}
-                    {%- if asin != "" -%}
-                        {%- for market in amazon_marketplaces -%}
-                            {%- capture url -%}
-                                https://www.amazon{{market.urlSuffix}}/dp/{{asin}}
-                            {%- endcapture -%}
-                            {%- if market.countryCode == "nl" and book.salesLinks.asin != "" -%}
-                                {%- capture url -%}
-                                    https://www.amazon{{market.urlSuffix}}/dp/{{book.salesLinks.asin}}
-                                {%- endcapture -%}
-                            {%- endif -%}
-                            {%- unless market.countryCode == "nl" and book.salesLinks.asin == "" -%}
-                            <li class="book__link book__link-zon" data-market="zon-{{market.countryCode}}">
-                                <a href="{{url}}" target="_blank">
-                                    <span class="sr-only">Get {{book.title}} on </span>
-                                    <span class="book__link-text">Amazon{{market.urlSuffix}}</span>
-                                    <img src="/_assets/icons/logos/amazon.png" class="book__link-logo" alt=" " aria-hidden="true" />
-                                    <img src="/_assets/icons/flags/{{market.countryCode}}.png" class="book__link-flag" alt=" " aria-hidden="true" />
-                                </a>
-                            </li>
-                            {%- endunless -%}
-                        {%- endfor -%}
-                    {%- endif -%}
                     {%- if salesLinks.kobo != "" -%}
                     <li class="book__link book__link-wide" data-market="kobo">
                         <a href="{{salesLinks.kobo}}" target="_blank">
@@ -138,6 +115,30 @@
                             <img src="/_assets/icons/logos/campfire.png" class="book__link-logo" alt=" " aria-hidden="true" />
                         </a>
                     </li>
+                    {%- endif -%}
+
+                    {%- assign asin = salesLinks.asin -%}
+                    {%- if asin != "" -%}
+                        {%- for market in amazon_marketplaces -%}
+                            {%- capture url -%}
+                                https://www.amazon{{market.urlSuffix}}/dp/{{asin}}
+                            {%- endcapture -%}
+                            {%- if market.countryCode == "nl" and book.salesLinks.asin != "" -%}
+                                {%- capture url -%}
+                                    https://www.amazon{{market.urlSuffix}}/dp/{{book.salesLinks.asin}}
+                                {%- endcapture -%}
+                            {%- endif -%}
+                            {%- unless market.countryCode == "nl" and book.salesLinks.asin == "" -%}
+                            <li class="book__link book__link-zon" data-market="zon-{{market.countryCode}}">
+                                <a href="{{url}}" target="_blank">
+                                    <span class="sr-only">Get {{book.title}} on </span>
+                                    <span class="book__link-text">Amazon{{market.urlSuffix}}</span>
+                                    <img src="/_assets/icons/logos/amazon.png" class="book__link-logo" alt=" " aria-hidden="true" />
+                                    <img src="/_assets/icons/flags/{{market.countryCode}}.png" class="book__link-flag" alt=" " aria-hidden="true" />
+                                </a>
+                            </li>
+                            {%- endunless -%}
+                        {%- endfor -%}
                     {%- endif -%}
                 </ul>
             </li>
