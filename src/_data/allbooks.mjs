@@ -86,6 +86,8 @@ class SalesLinks {
         this.bn = bnLink;
         this.campfire = campfireLink;
         this.bookshoporg = bookshoporgLink;
+
+        console.log(this.asin);
     }
 }
 
@@ -109,6 +111,11 @@ async function processData() {
         }
 
         let salesLinks;
+        let asin = row["ASIN"];
+        if (asin.toLowerCase() === "none") {
+            asin = "";
+        }
+
         try {
             salesLinks = new SalesLinks({
                 ubl: row["Universal Book Link (UBL) or Landing Page"],
@@ -121,7 +128,7 @@ async function processData() {
                 bnLink: row["Barnes & Noble"],
                 campfireLink: row["Campfire"],
                 bookshoporgLink: row["Bookshop.org"],
-                asin: row["ASIN"],
+                asin: asin,
             });
         } catch (err) {
             console.log(`Bad sales for ${bookTitle}:`, err.message);
@@ -131,6 +138,10 @@ async function processData() {
         let bookType = row["I am submitting a..."];
         let seriesCount = parseInt(row["Total number of books in the series which will be on sale"]) || 0;
         let seriesLinks;
+        let seriesAsin = row["Amazon Series ASIN"];
+        if (seriesAsin.toLowerCase() === "none") {
+            seriesAsin = "";
+        }
 
         if (seriesCount > 1) {
             try {
@@ -143,16 +154,12 @@ async function processData() {
                     appleLink: row["Apple Series URL"],
                     bnLink: row["Barnes & Noble Series URL"],
                     campfireLink: row["Campfire Series URL"],
-                    asin: row["Amazon Series ASIN"]
+                    asin: seriesAsin
                 });
             } catch (err) {
                 console.log(`Bad series info for ${bookTitle}:`, err.message);;
                 seriesCount = 0;
             }
-        }
-
-        if (seriesCount > 1) {
-            bookType = "Series";
         }
 
         // create bingo tags list

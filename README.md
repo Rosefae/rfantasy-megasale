@@ -20,7 +20,11 @@ Page listing all the books for the r/fantasy MegaSale because Reddit posts have 
 - [ ] Make the search more forgiving of spaces / punctuation (nice to have) (look for fuzzy search libraries/packages?) -- Stretch goal / nice to have
 - [ ] Check if the ugly white square can be removed / reduced now that we're no longer pulling images from Amazon
 
-## Modernize Codebase
+## To-dos for 2027
+
+- [ ] Improved data sanitization from CSV files (check if URLs are in URL format, etc)
+
+### Modernize Codebase
 
 - [ ] Fresh update/install of 11ty and other node packages
 - [ ] Update `.elevety.js` to be ESM instead of CommonJS

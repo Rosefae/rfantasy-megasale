@@ -19,6 +19,9 @@
                 </div>
                 <div class="book__book-type">
                     {{book.bookType}}
+                    {% if book.hasSeries %}
+                        (series on sale)
+                    {% endif %}
                 </div>
                 <div class="book__tags book__tags--awards">
                     {%- for award in book.awardTags -%}
@@ -68,9 +71,9 @@
                         </a>
                     </li>
                     {%- endif -%}
-                    {%- if salesLinks.kobo != "" -%}
+                    {%- if salesLinks.apple != "" -%}
                     <li class="book__link book__link-wide" data-market="apple">
-                        <a href="{{salesLinks.google}}" target="_blank">
+                        <a href="{{salesLinks.apple}}" target="_blank">
                             <span class="sr-only">Get {{book.title}} on </span>
                             <span class="book__link-text">Apple Books</span>
                             <img src="/_assets/icons/logos/apple.png" class="book__link-logo" alt=" " aria-hidden="true" />
@@ -124,7 +127,7 @@
                     {%- endif -%}
 
                     {%- assign asin = salesLinks.asin -%}
-                    {%- if asin != "" -%}
+                    {%- if asin and asin != "" -%}
                         {%- for market in amazon_marketplaces -%}
                             {%- capture url -%}
                                 https://www.amazon{{market.urlSuffix}}/dp/{{asin}}
