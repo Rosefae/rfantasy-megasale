@@ -111,6 +111,22 @@ async function processData() {
             salePrice = "$" + salePrice;
         }
 
+        // normalize original price
+        let originalPrice = row["Original price of the book (in USD)"];
+        if (originalPrice === "") {
+            console.log("Missing original price for " + bookTitle);
+            return;
+        }
+        if (originalPrice === "0") {
+            originalPrice = "FREE";
+        }
+        if (originalPrice !== "FREE" && originalPrice.charAt(0) !== "$") {
+            originalPrice = "$" + originalPrice;
+        }
+        if (/^\d+$/.test(originalPrice.slice(1))) {
+            originalPrice += ".00";
+        }
+
         let salesLinks;
         let asin = row["ASIN"];
         if (asin.toLowerCase() === "none") {
@@ -229,7 +245,7 @@ async function processData() {
                 coverSourceUrl: row["Cover image URL"] || row["Cover image"],
                 salePrice: salePrice,
                 salesLinks: salesLinks,
-                originalPrice: row["Original price of the book (in USD)"],
+                originalPrice: originalPrice,
                 seriesCount: seriesCount,
                 seriesSalesLinks: seriesLinks || null,
                 subscriptionServices: subscriptions,

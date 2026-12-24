@@ -14,8 +14,11 @@
                 <div class="book__author">
                     {{book.author}}
                 </div>
-                <div class="book__sale-price">
-                    {{book.salePrice}}
+                <div class="book__price">
+                    <span class="sr-only">Original Price: </span>
+                    <span class="book__original-price">{{book.originalPrice}}</span>
+                    <span class="sr-only">Sale Price: </span>
+                    <span class="book__sale-price">{{book.salePrice}}</span>
                 </div>
                 <div class="book__book-type">
                     {{book.bookType}}

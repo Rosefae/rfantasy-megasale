@@ -60,9 +60,16 @@
         font-family: utils.$font-accent;
     }
 
+    &__price {
+        margin-bottom: 0.3rem;
+    }
+
+    &__original-price {
+        text-decoration: line-through;
+    }
+
     &__sale-price {
         font-weight: 800;
-        margin-bottom: 0.3rem;
     }
 
     &__book-type {
